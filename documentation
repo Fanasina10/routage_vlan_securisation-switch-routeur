@@ -1,0 +1,318 @@
+# Conception et sécurisation d'une infrastructure réseau avec VLAN, routage et équipements Cisco
+
+## Présentation du projet
+
+Ce projet consiste à concevoir et configurer une infrastructure réseau simulée permettant de mettre en œuvre les principaux mécanismes d'administration réseau Cisco :
+
+* Routage entre plusieurs réseaux.
+* Création et gestion des VLAN.
+* Routage inter-VLAN.
+* Sécurisation des ports des commutateurs.
+* Sécurisation des accès d'administration à distance.
+
+L'ensemble du projet a été réalisé dans des environnements de simulation réseau :
+
+* **Cisco Packet Tracer** pour la conception et la validation des premières configurations.
+* **GNS3** pour la simulation d'une infrastructure réseau plus proche d'un environnement réel avec des équipements Cisco virtualisés.
+
+L'objectif principal est de reproduire une architecture réseau d'entreprise en appliquant des bonnes pratiques de segmentation et de sécurité.
+
+---
+
+# Objectifs du projet
+
+Les objectifs principaux sont :
+
+* Concevoir une architecture réseau organisée.
+* Configurer le routage entre plusieurs réseaux IP.
+* Mettre en place une segmentation logique avec les VLAN.
+* Autoriser la communication entre VLAN grâce au routage inter-VLAN.
+* Sécuriser l'accès physique aux commutateurs.
+* Protéger l'administration distante des équipements réseau.
+* Appliquer les bonnes pratiques de configuration Cisco.
+
+---
+
+# Environnement de simulation
+
+## Cisco Packet Tracer
+
+Cisco Packet Tracer est utilisé pour :
+
+* concevoir la topologie réseau ;
+* tester les configurations de base ;
+* valider le fonctionnement des VLAN et du routage.
+
+---
+
+## GNS3
+
+GNS3 est utilisé pour :
+
+* simuler une infrastructure réseau plus réaliste ;
+* utiliser des images Cisco IOS ;
+* tester les configurations sur des équipements virtuels.
+
+---
+
+# Architecture réseau
+
+Exemple d'architecture :
+
+```text id="04f8l1"
+                    Routeur Cisco
+
+                         |
+                         |
+                    Switch L3 / Router
+
+                         |
+          --------------------------------
+          |              |               |
+
+        VLAN 10        VLAN 20        VLAN 30
+
+       Comptable        IT            Direction
+
+          |              |               |
+
+       PC clients    PC clients     Serveurs
+```
+
+---
+
+# Routage entre réseaux
+
+## Configuration du routage
+
+Le routage permet la communication entre plusieurs réseaux IP distincts.
+
+Exemple :
+
+```text id="a6x1d2"
+Réseau 192.168.10.0/24
+
+          |
+          |
+       Routeur
+
+          |
+          |
+
+Réseau 192.168.20.0/24
+```
+
+Fonctions mises en place :
+
+* configuration des interfaces réseau ;
+* attribution des adresses IP ;
+* ajout des routes nécessaires ;
+* vérification de la connectivité.
+
+Tests réalisés :
+
+* Ping entre les réseaux.
+* Vérification des tables de routage.
+* Analyse des chemins réseau.
+
+---
+
+# Création et gestion des VLAN
+
+Les VLAN permettent de segmenter un réseau physique en plusieurs réseaux logiques indépendants.
+
+Exemple :
+
+| VLAN    | Nom         | Usage               |
+| --------| ----------- | ------------------- |
+| VLAN 10 | Comptable   | Personnel Comptable |
+| VLAN 20 | IT          | Admin et Serveurs   |
+| VLAN 30 | Direction   | Personnel Dierction |
+
+Avantages :
+
+* isolation des utilisateurs ;
+* réduction du trafic broadcast ;
+* amélioration de la sécurité réseau.
+
+---
+
+# Routage inter-VLAN
+
+Le routage inter-VLAN permet aux différents VLAN de communiquer de manière contrôlée.
+
+Architecture utilisée :
+
+```text id="n3lf4h"
+             Switch
+
+        VLAN 10
+            |
+            |
+        Interface VLAN
+
+            |
+        Routage L3
+
+            |
+            
+        VLAN 20
+```
+
+Configuration réalisée :
+
+* création des interfaces VLAN ;
+* configuration des passerelles ;
+* activation du routage ;
+* contrôle des communications entre VLAN.
+
+---
+
+# Sécurisation des ports des switches
+
+## Switchport Security
+
+La fonctionnalité **switchport security** est utilisée afin de limiter les connexions non autorisées sur les ports physiques.
+
+Mesures mises en place :
+
+* limitation du nombre d'adresses MAC autorisées ;
+* association d'adresses MAC aux ports ;
+* blocage des connexions non reconnues.
+
+Objectifs :
+
+* empêcher le branchement d'équipements non autorisés ;
+* réduire les risques d'attaque par connexion physique.
+
+---
+
+# Sécurisation de l'accès distant
+
+## Administration SSH
+
+L'accès distant aux équipements Cisco est sécurisé avec SSH.
+
+Configuration réalisée :
+
+* création des utilisateurs administrateurs ;
+* génération des clés RSA ;
+* activation de SSH ;
+* désactivation des accès non sécurisés.
+
+Architecture :
+
+```text id="5qf7y7"
+Administrateur
+
+      |
+      |
+     SSH
+
+      |
+      |
+
+Routeur / Switch Cisco
+```
+
+Avantages :
+
+* chiffrement des communications ;
+* protection des identifiants ;
+* administration sécurisée des équipements.
+
+---
+
+# Tests réalisés
+
+## Test 1 : Communication inter-réseaux
+
+Vérification :
+
+* communication entre différents réseaux IP ;
+* fonctionnement du routage.
+
+Résultat :
+
+Les réseaux communiquent selon les règles définies.
+
+---
+
+## Test 2 : Communication inter-VLAN
+
+Vérification :
+
+* accès entre VLAN autorisés ;
+* isolation des VLAN non autorisés.
+
+Résultat :
+
+La segmentation réseau est correctement appliquée.
+
+---
+
+## Test 3 : Sécurité des ports
+
+Simulation :
+
+* connexion d'un équipement non autorisé.
+
+Résultat :
+
+Le switch applique la politique switchport security.
+
+---
+
+## Test 4 : Administration SSH
+
+Vérification :
+
+* connexion distante sécurisée ;
+* accès administrateur protégé.
+
+Résultat :
+
+Les équipements sont administrables via SSH.
+
+---
+
+# Résultats obtenus
+
+Ce projet a permis de mettre en place :
+
+* une architecture réseau segmentée ;
+* un routage fonctionnel entre réseaux ;
+* une communication contrôlée entre VLAN ;
+* une sécurisation des ports switch ;
+* un accès distant sécurisé aux équipements Cisco.
+
+---
+
+# Compétences développées
+
+* Réseaux Cisco
+* VLAN
+* Routage statique
+* Routage inter-VLAN
+* Switching
+* Sécurité réseau
+* Switchport Security
+* SSH
+* GNS3
+* Cisco Packet Tracer
+* Administration des équipements réseau
+
+---
+
+# Améliorations possibles
+
+* Ajouter des ACL Cisco pour contrôler les flux.
+* Ajouter DHCP Snooping.
+* Mettre en place Dynamic ARP Inspection.
+---
+
+# Conclusion
+
+Ce projet a permis de concevoir une infrastructure réseau complète en environnement simulé avec GNS3 et Cisco Packet Tracer.
+
+La mise en œuvre du routage, des VLAN, du routage inter-VLAN et des mécanismes de sécurité Cisco permet de reproduire les concepts utilisés dans les infrastructures réseau d'entreprise.
